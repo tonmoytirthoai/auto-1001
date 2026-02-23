@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4 Crore 20-Year Wealth System</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --ink: #11203a;
+      --muted: #66758f;
+      --accent: #2f7cff;
+      --accent-2: #0fbf9f;
+      --warn: #c0392b;
+      --border: #d9e3f2;
+      --shadow: 0 10px 30px rgba(17, 32, 58, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, #eef4ff 0%, #f7f9fd 40%, #f4f7fb 100%);
+      line-height: 1.4;
+    }
+
+    .app {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 1rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1rem;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3.2vw, 2rem);
+    }
+
+    .subtitle {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 0.6rem;
+      background: #fff5d6;
+      color: #7c5a00;
+      border: 1px solid #f0dca0;
+      border-radius: 999px;
+      padding: 0.3rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1.05fr 1fr;
+    }
+
+    .input-grid {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .field {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.35rem 0.65rem;
+      align-items: center;
+      background: #f9fbff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.6rem;
+    }
+
+    .field label {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .tooltip {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .field input[type="range"] {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+
+    .field input[type="number"] {
+      width: 145px;
+      border: 1px solid #c8d6ee;
+      border-radius: 8px;
+      padding: 0.45rem 0.5rem;
+      font-size: 0.92rem;
+      text-align: right;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 0.65rem 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.2s ease;
+    }
+
+    button:hover { filter: brightness(0.98); }
+    button:active { transform: translateY(1px); }
+
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-secondary { background: #eaf1ff; color: #224274; }
+    .btn-ghost { background: #eef8f5; color: #0a6f5f; }
+
+    .flow-box {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .flow-stream {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+      background: linear-gradient(180deg, #fbfdff, #f6faff);
+    }
+
+    .stream-title {
+      font-size: 0.9rem;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .stream-value {
+      font-size: 1.25rem;
+      margin: 0.2rem 0 0.65rem;
+      font-weight: 800;
+    }
+
+    .arrow-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .mini-card {
+      border: 1px dashed #b9c9e6;
+      border-radius: 10px;
+      padding: 0.45rem;
+      background: #fff;
+    }
+
+    .mini-card b { display: block; font-size: 0.86rem; }
+    .mini-card span { color: #203658; font-weight: 700; }
+
+    .arrow { font-size: 1rem; color: #406095; text-align: center; }
+
+    .warn-box {
+      border: 1px solid #efc8c4;
+      background: #fff3f2;
+      color: #8d281f;
+      border-radius: 10px;
+      padding: 0.65rem;
+      font-size: 0.86rem;
+    }
+
+    .ok-box {
+      border: 1px solid #b7e4d9;
+      background: #effcf8;
+      color: #0e6b58;
+      border-radius: 10px;
+      padding: 0.65rem;
+      font-size: 0.86rem;
+    }
+
+    .numbers {
+      display: grid;
+      gap: 0.8rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .result-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem;
+    }
+
+    .result-title { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .result-value { margin: 0.2rem 0 0; font-size: clamp(1rem, 2.5vw, 1.55rem); font-weight: 900; }
+    .small-unit { color: #556987; font-size: 0.78rem; margin-top: 0.25rem; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.7rem;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      border-bottom: 1px solid #e2e9f4;
+      text-align: left;
+      padding: 0.5rem 0.3rem;
+    }
+
+    th { color: #35527f; font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
+
+    .explain ul {
+      margin: 0.45rem 0 0;
+      padding-left: 1rem;
+    }
+
+    .how-to {
+      color: #334f79;
+      font-size: 0.9rem;
+    }
+
+    .error {
+      margin-top: 0.3rem;
+      color: var(--warn);
+      font-size: 0.82rem;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+      .numbers { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: white; }
+      .controls, .no-print { display: none !important; }
+      .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <section class="card header">
+      <h1>4 Crore 20-Year Wealth System</h1>
+      <p class="subtitle">Treasury Bond + Kotipoti + Business + Reinvestment</p>
+      <span class="badge">Simplified model (no tax/inflation)</span>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2 style="margin-top:0">Inputs Panel</h2>
+        <p class="tooltip">Adjust values using slider or number box. Results update instantly.</p>
+        <div id="inputError" class="error" role="alert" aria-live="polite"></div>
+        <div class="input-grid" id="inputs"></div>
+        
+        <div class="field">
+          <label for="preserveBusinessCapital">Preserve business capital at end?</label>
+          <input id="preserveBusinessCapital" type="checkbox" checked aria-label="Preserve business capital" style="width:20px;height:20px;" />
+          <div class="tooltip" style="grid-column:1 / -1;">If unchecked, final business capital is treated as 0.</div>
+        </div>
+
+        <div class="controls no-print">
+          <button class="btn-secondary" id="resetBtn" type="button">Reset Defaults</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2 style="margin-top:0">Monthly Flow Diagram</h2>
+        <div class="flow-box">
+          <div class="flow-stream">
+            <p class="stream-title">Bond Income / month</p>
+            <p class="stream-value" id="bondIncomeMonthly">—</p>
+            <div class="arrow-row">
+              <div class="mini-card"><b>Kotipoti deposit</b><span id="kotipotiMonthlyOut">—</span></div>
+              <div class="arrow">→</div>
+              <div class="mini-card"><b>Lifestyle spend (bond side)</b><span id="bondLifestyleOut">—</span></div>
+            </div>
+          </div>
+
+          <div class="flow-stream">
+            <p class="stream-title">Business Income / month</p>
+            <p class="stream-value" id="businessIncomeMonthly">—</p>
+            <div class="arrow-row">
+              <div class="mini-card"><b>Reinvest to bond</b><span id="businessReinvestOut">—</span></div>
+              <div class="arrow">→</div>
+              <div class="mini-card"><b>Lifestyle spend (business side)</b><span id="businessSpendOut">—</span></div>
+            </div>
+          </div>
+
+          <div class="result-card">
+            <p class="result-title">Total Lifestyle Spend / month</p>
+            <p class="result-value" id="totalLifestyleMonthly">—</p>
+            <p class="small-unit" id="totalLifestyleMonthlyCr">—</p>
+          </div>
+
+          <div id="warnings"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">Results</h2>
+      <div class="numbers">
+        <div class="result-card">
+          <p class="result-title">Total Lifestyle Spent (<span id="yearsLabelA">20</span> years)</p>
+          <p class="result-value" id="totalLifestyleSpent">—</p>
+          <p class="small-unit" id="totalLifestyleSpentUnit">—</p>
+        </div>
+        <div class="result-card">
+          <p class="result-title">Total Kotipoti Contributed</p>
+          <p class="result-value" id="totalKotipotiContributed">—</p>
+          <p class="small-unit" id="totalKotipotiContributedUnit">—</p>
+        </div>
+        <div class="result-card">
+          <p class="result-title">Total Business Reinvested</p>
+          <p class="result-value" id="totalBusinessReinvested">—</p>
+          <p class="small-unit" id="totalBusinessReinvestedUnit">—</p>
+        </div>
+        <div class="result-card" style="background: #eff5ff; border-color: #bdd2ff;">
+          <p class="result-title">Final Wealth after <span id="yearsLabelB">20</span> years</p>
+          <p class="result-value" id="finalWealth">—</p>
+          <p class="small-unit" id="finalWealthUnit">—</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr><th>Component</th><th>Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Bond principal</td><td id="breakBond">—</td></tr>
+          <tr><td>Business capital</td><td id="breakBusiness">—</td></tr>
+          <tr><td>Kotipoti maturity (simplified)</td><td id="breakKotipoti">—</td></tr>
+          <tr><td>Reinvest pot value (FV)</td><td id="breakReinvest">—</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card explain">
+      <h2 style="margin-top:0">Explanation (Plain Language)</h2>
+      <ul>
+        <li>Every month, bond interest creates cashflow. You use part for lifestyle and part for Kotipoti deposits.</li>
+        <li>Your business also creates monthly income. You spend a portion and reinvest a portion back into fixed income.</li>
+        <li>The reinvestment grows with monthly compounding, so later months earn returns on earlier contributions too.</li>
+        <li>Final wealth combines preserved principal (bond + business), Kotipoti maturity, and the reinvestment future value.</li>
+        <li>Assumptions: no tax, no inflation, fixed rates, and proportional Kotipoti maturity model from the reference plan.</li>
+        <li>If bond income is lower than bond-side outflow, or reinvestment exceeds business monthly income, warnings appear.</li>
+      </ul>
+      <p class="tooltip" style="margin-top:0.6rem;">Disclaimer: Kotipoti maturity is estimated with a simplified proportional model, not an official scheme projection.</p>
+    </section>
+
+    <section class="card">
+      <h2 style="margin-top:0">Export / Print</h2>
+      <div class="controls no-print">
+        <button class="btn-primary" id="printBtn" type="button">Print / Save PDF</button>
+        <button class="btn-ghost" id="copyBtn" type="button">Copy Summary</button>
+      </div>
+      <p id="copyStatus" class="tooltip" aria-live="polite"></p>
+    </section>
+
+    <section class="card how-to">
+      <h3 style="margin-top:0">How to use</h3>
+      <ol style="margin: 0.35rem 0 0; padding-left: 1rem;">
+        <li>Set your years, rates, and monthly spending/saving numbers in the input panel.</li>
+        <li>Watch the flow diagram to verify monthly cash allocation from bond and business income.</li>
+        <li>Review warnings to catch shortfalls or unrealistic reinvest assumptions.</li>
+        <li>Use final cards and breakdown to compare total spending vs total invested vs ending wealth.</li>
+        <li>Click <b>Copy Summary</b> for quick sharing or <b>Print / Save PDF</b> for reports.</li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+    // Default scenario based on user's provided 2.15 lac/month and 4 crore system.
+    const defaults = {
+      years: 20,
+      annualBondRate: 10.5,
+      initialBondPrincipal: 30000000,
+      initialBusinessCapital: 10000000,
+      bondLifestyleSpend: 165000,
+      kotipotiMonthly: 100000,
+      businessAnnualProfit: 2400000,
+      businessReinvestMonthly: 150000,
+      businessSpendingMonthly: 50000,
+      preserveBusinessCapital: 1
+    };
+
+    const schema = [
+      { key: 'years', label: 'Years', min: 10, max: 30, step: 1, help: 'Horizon in years.' },
+      { key: 'annualBondRate', label: 'Annual bond rate (%)', min: 0, max: 25, step: 0.1, help: 'Used for monthly bond income and reinvest growth.' },
+      { key: 'initialBondPrincipal', label: 'Initial bond principal (BDT)', min: 0, max: 100000000, step: 10000, help: 'Treasury/fixed income principal.' },
+      { key: 'initialBusinessCapital', label: 'Initial business capital (BDT)', min: 0, max: 50000000, step: 10000, help: 'Starting business capital base.' },
+      { key: 'bondLifestyleSpend', label: 'Bond lifestyle spend / month (BDT)', min: 0, max: 1000000, step: 1000, help: 'Monthly personal spending funded by bond side.' },
+      { key: 'kotipotiMonthly', label: 'Kotipoti monthly deposit (BDT)', min: 0, max: 500000, step: 1000, help: 'Monthly contribution to Kotipoti plan.' },
+      { key: 'businessAnnualProfit', label: 'Business annual profit (BDT)', min: 0, max: 20000000, step: 10000, help: 'Net annual profit converted to monthly.' },
+      { key: 'businessReinvestMonthly', label: 'Business reinvest / month (BDT)', min: 0, max: 1000000, step: 1000, help: 'Monthly reinvestment into fixed income.' },
+      { key: 'businessSpendingMonthly', label: 'Business spending / month (BDT)', min: 0, max: 500000, step: 1000, help: 'Monthly spending paid by business side.' }
+    ];
+
+    const state = { ...defaults };
+
+    // Number formatter (consistent western comma style e.g., 300,000,000)
+    const bdt = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'BDT',
+      maximumFractionDigits: 0
+    });
+
+    const toCrore = (x) => x / 1e7;
+    const toLakh = (x) => x / 1e5;
+
+    function shortScaleText(value) {
+      return `≈ ${toCrore(value).toFixed(2)} crore · ${toLakh(value).toFixed(2)} lakh`;
+    }
+
+    function safeNum(v) {
+      const num = Number(v);
+      return Number.isFinite(num) ? num : NaN;
+    }
+
+    function buildInputs() {
+      const wrap = document.getElementById('inputs');
+      wrap.innerHTML = '';
+
+      schema.forEach((item) => {
+        const field = document.createElement('div');
+        field.className = 'field';
+
+        field.innerHTML = `
+          <label for="${item.key}Num">${item.label}</label>
+          <input id="${item.key}Num" type="number" min="${item.min}" max="${item.max}" step="${item.step}" value="${state[item.key]}" aria-label="${item.label}" />
+          <div class="tooltip">${item.help}</div>
+          <input id="${item.key}Range" type="range" min="${item.min}" max="${item.max}" step="${item.step}" value="${state[item.key]}" aria-label="${item.label} slider" />
+        `;
+
+        const numInput = field.querySelector(`#${item.key}Num`);
+        const rangeInput = field.querySelector(`#${item.key}Range`);
+
+        // Sync slider + number input and recalculate on every input event.
+        const sync = (value, source) => {
+          state[item.key] = safeNum(value);
+          if (source !== 'num') numInput.value = value;
+          if (source !== 'range') rangeInput.value = value;
+          render();
+        };
+
+        numInput.addEventListener('input', (e) => sync(e.target.value, 'num'));
+        rangeInput.addEventListener('input', (e) => sync(e.target.value, 'range'));
+
+        wrap.appendChild(field);
+      });
+    }
+
+    // Main business logic, intentionally explicit + commented for readability.
+    function calculate(values) {
+      const years = values.years;
+      const annualRate = values.annualBondRate / 100;
+      const nMonths = years * 12;
+
+      // Monthly bond income approximation as requested: principal * annualRate / 12.
+      const monthlyBondIncome = values.initialBondPrincipal * annualRate / 12;
+      const monthlyBusinessIncome = values.businessAnnualProfit / 12;
+
+      // Lifestyle + outflow metrics.
+      const totalLifestyleMonthly = values.bondLifestyleSpend + values.businessSpendingMonthly;
+      const totalMonthlyOutflowFromBond = values.kotipotiMonthly + values.bondLifestyleSpend;
+
+      // Kotipoti simplified proportional mapping from reference plan.
+      const referenceMonthly = 13250;
+      const referenceMaturity = 10000000;
+      const kotipotiMaturity = referenceMonthly > 0
+        ? (values.kotipotiMonthly / referenceMonthly) * referenceMaturity
+        : 0;
+
+      // Reinvestment future value of monthly annuity with monthly compounding approximation.
+      const monthlyRate = annualRate / 12;
+      const PMT = values.businessReinvestMonthly;
+      let fvReinvest = 0;
+
+      if (monthlyRate > 0) {
+        fvReinvest = PMT * ((Math.pow(1 + monthlyRate, nMonths) - 1) / monthlyRate);
+      } else {
+        // Graceful edge-case when rate <= 0.
+        fvReinvest = PMT * nMonths;
+      }
+
+      const finalBondPrincipal = values.initialBondPrincipal;
+      const finalBusinessCapital = values.preserveBusinessCapital ? values.initialBusinessCapital : 0;
+      const finalKotipoti = kotipotiMaturity;
+      const finalReinvestPot = fvReinvest;
+
+      const totalFinalWealth = finalBondPrincipal + finalBusinessCapital + finalKotipoti + finalReinvestPot;
+      const totalLifestyleSpent = totalLifestyleMonthly * nMonths;
+      const totalKotipotiContributed = values.kotipotiMonthly * nMonths;
+      const totalBusinessReinvested = values.businessReinvestMonthly * nMonths;
+
+      return {
+        years,
+        nMonths,
+        annualRate,
+        monthlyRate,
+        monthlyBondIncome,
+        monthlyBusinessIncome,
+        totalLifestyleMonthly,
+        totalMonthlyOutflowFromBond,
+        kotipotiMaturity,
+        fvReinvest,
+        totalFinalWealth,
+        totalLifestyleSpent,
+        totalKotipotiContributed,
+        totalBusinessReinvested,
+        finalBondPrincipal,
+        finalBusinessCapital,
+        finalKotipoti,
+        finalReinvestPot
+      };
+    }
+
+    function validate(values) {
+      const errors = [];
+      schema.forEach((item) => {
+        const n = values[item.key];
+        if (!Number.isFinite(n)) {
+          errors.push(`${item.label}: please enter a valid number.`);
+        } else if (n < item.min || n > item.max) {
+          errors.push(`${item.label}: keep between ${item.min} and ${item.max}.`);
+        }
+      });
+      return errors;
+    }
+
+    function render() {
+      const errors = validate(state);
+      const errEl = document.getElementById('inputError');
+      if (errors.length) {
+        errEl.textContent = errors[0];
+        return;
+      }
+      errEl.textContent = '';
+
+      const c = calculate(state);
+
+      // Flow values
+      document.getElementById('bondIncomeMonthly').textContent = bdt.format(c.monthlyBondIncome);
+      document.getElementById('kotipotiMonthlyOut').textContent = bdt.format(state.kotipotiMonthly);
+      document.getElementById('bondLifestyleOut').textContent = bdt.format(state.bondLifestyleSpend);
+      document.getElementById('businessIncomeMonthly').textContent = bdt.format(c.monthlyBusinessIncome);
+      document.getElementById('businessReinvestOut').textContent = bdt.format(state.businessReinvestMonthly);
+      document.getElementById('businessSpendOut').textContent = bdt.format(state.businessSpendingMonthly);
+      document.getElementById('totalLifestyleMonthly').textContent = bdt.format(c.totalLifestyleMonthly);
+      document.getElementById('totalLifestyleMonthlyCr').textContent = shortScaleText(c.totalLifestyleMonthly);
+
+      // Warnings
+      const warnings = [];
+      if (c.monthlyBondIncome < c.totalMonthlyOutflowFromBond) {
+        const shortfall = c.totalMonthlyOutflowFromBond - c.monthlyBondIncome;
+        warnings.push(`Bond income short by ${bdt.format(shortfall)} per month. You may need to cover from business or reduce spend.`);
+      }
+      if (state.businessReinvestMonthly > c.monthlyBusinessIncome) {
+        const gap = state.businessReinvestMonthly - c.monthlyBusinessIncome;
+        warnings.push(`Business reinvestment exceeds monthly business income by ${bdt.format(gap)}.`);
+      }
+      if (c.annualRate <= 0) {
+        warnings.push('Bond rate is zero. Reinvestment growth is treated as simple total contribution (no compounding).');
+      }
+
+      const warnWrap = document.getElementById('warnings');
+      if (warnings.length) {
+        warnWrap.innerHTML = warnings.map((w) => `<div class="warn-box">${w}</div>`).join('');
+      } else {
+        warnWrap.innerHTML = '<div class="ok-box">Cashflow checks look healthy under current assumptions.</div>';
+      }
+
+      // Headline result cards
+      document.getElementById('yearsLabelA').textContent = c.years;
+      document.getElementById('yearsLabelB').textContent = c.years;
+
+      document.getElementById('totalLifestyleSpent').textContent = bdt.format(c.totalLifestyleSpent);
+      document.getElementById('totalLifestyleSpentUnit').textContent = shortScaleText(c.totalLifestyleSpent);
+
+      document.getElementById('totalKotipotiContributed').textContent = bdt.format(c.totalKotipotiContributed);
+      document.getElementById('totalKotipotiContributedUnit').textContent = shortScaleText(c.totalKotipotiContributed);
+
+      document.getElementById('totalBusinessReinvested').textContent = bdt.format(c.totalBusinessReinvested);
+      document.getElementById('totalBusinessReinvestedUnit').textContent = shortScaleText(c.totalBusinessReinvested);
+
+      document.getElementById('finalWealth').textContent = bdt.format(c.totalFinalWealth);
+      document.getElementById('finalWealthUnit').textContent = shortScaleText(c.totalFinalWealth);
+
+      // Breakdown table
+      document.getElementById('breakBond').textContent = bdt.format(c.finalBondPrincipal);
+      document.getElementById('breakBusiness').textContent = bdt.format(c.finalBusinessCapital);
+      document.getElementById('breakKotipoti').textContent = bdt.format(c.finalKotipoti);
+      document.getElementById('breakReinvest').textContent = bdt.format(c.finalReinvestPot);
+
+      // Keep a summary string for clipboard export.
+      window.__summaryText = [
+        `4 Crore Wealth System Summary (${c.years} years)`,
+        `Bond income / month: ${bdt.format(c.monthlyBondIncome)}`,
+        `Business income / month: ${bdt.format(c.monthlyBusinessIncome)}`,
+        `Total lifestyle spend / month: ${bdt.format(c.totalLifestyleMonthly)}`,
+        `Total lifestyle spent: ${bdt.format(c.totalLifestyleSpent)}`,
+        `Total invested/contributed: ${bdt.format(c.totalKotipotiContributed + c.totalBusinessReinvested)}`,
+        `Final wealth: ${bdt.format(c.totalFinalWealth)}`,
+        `Breakdown => Bond: ${bdt.format(c.finalBondPrincipal)}, Business: ${bdt.format(c.finalBusinessCapital)}, Kotipoti: ${bdt.format(c.finalKotipoti)}, Reinvest FV: ${bdt.format(c.finalReinvestPot)}`,
+        'Assumptions: no tax, no inflation, simplified proportional Kotipoti maturity.'
+      ].join('\n');
+    }
+
+    document.getElementById('preserveBusinessCapital').addEventListener('change', (e) => {
+      state.preserveBusinessCapital = e.target.checked ? 1 : 0;
+      render();
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      Object.assign(state, defaults);
+      document.getElementById('preserveBusinessCapital').checked = !!state.preserveBusinessCapital;
+      buildInputs();
+      render();
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const status = document.getElementById('copyStatus');
+      try {
+        await navigator.clipboard.writeText(window.__summaryText || 'No summary yet.');
+        status.textContent = 'Summary copied to clipboard.';
+      } catch (e) {
+        status.textContent = 'Clipboard blocked by browser. Try manual copy after printing.';
+      }
+    });
+
+    document.getElementById('preserveBusinessCapital').checked = !!state.preserveBusinessCapital;
+    buildInputs();
+    render();
+  </script>
+</body>
+</html>
